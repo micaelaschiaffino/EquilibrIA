@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="EquilibrIA — Asistente Clínico Educativo para la Evaluación del Riesgo de Caídas. CIAMA, Centro Integral de Atención Médica Ambulatoria, San Pedro." />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>EquilibrIA — CIAMA | Evaluación del Riesgo de Caídas</title>
+  <link rel="icon" type="image/png" href="logo_ciama.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ============================================================
+       ENCABEZADO — DOS NIVELES INSTITUCIONALES
+       ============================================================ -->
+  <header class="app-header" role="banner">
+
+    <!-- Nivel 1: Identidad CIAMA -->
+    <div class="header-tier tier-ciama">
+      <div class="header-container">
+        <div class="ciama-identity">
+          <!-- Placeholder de logo: reemplazar con <img> cuando esté disponible -->
+          <div class="ciama-logo-wrap">
+            <img src="logo_ciama.png" alt="Logo institucional CIAMA" class="ciama-logo-img" />
+          </div>
+          <div class="ciama-info">
+            <span class="ciama-name">CIAMA</span>
+            <span class="ciama-fullname">Centro Integral de Atención Médica Ambulatoria</span>
+            <span class="ciama-address">
+              <svg viewBox="0 0 16 16" fill="currentColor" width="12" height="12" aria-hidden="true">
+                <path fill-rule="evenodd" d="M8 1a5 5 0 00-5 5c0 3.5 5 9 5 9s5-5.5 5-9a5 5 0 00-5-5zm0 7a2 2 0 110-4 2 2 0 010 4z" clip-rule="evenodd"/>
+              </svg>
+              Pavón 155 – San Pedro
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Nivel 2: Identidad de la aplicación -->
+    <div class="header-tier tier-app">
+      <div class="header-container">
+        <div class="app-identity">
+          <div class="app-icon-wrap" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <line x1="20" y1="5" x2="20" y2="35" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+              <line x1="7" y1="14" x2="33" y2="14" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+              <line x1="7" y1="14" x2="7" y2="19" stroke="white" stroke-width="2" stroke-linecap="round"/>
+              <line x1="33" y1="14" x2="33" y2="19" stroke="white" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="7" cy="23" r="4.5" stroke="white" stroke-width="2" fill="rgba(255,255,255,0.18)"/>
+              <circle cx="33" cy="23" r="4.5" stroke="white" stroke-width="2" fill="rgba(255,255,255,0.18)"/>
+            </svg>
+          </div>
+          <div class="app-info">
+            <h1 class="app-name">EquilibrIA</h1>
+            <p class="app-subtitle">Asistente Clínico Educativo para la Evaluación del Riesgo de Caídas</p>
+          </div>
+        </div>
+        <div class="steadi-badge">
+          <span class="badge-label">Inspirado en</span>
+          <span class="badge-name">STEADI / CDC</span>
+        </div>
+      </div>
+    </div>
+
+  </header>
+
+  <!-- ============================================================
+       CONTENIDO PRINCIPAL
+       ============================================================ -->
+  <main class="main-content" id="main-content">
+    <div class="container">
+
+      <!-- Nota introductoria -->
+      <div class="intro-note" role="note">
+        <div class="intro-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M12 8v4M12 16h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <p>Los resultados son un complemento para la evaluación integral del paciente y deben ser interpretados y dialogados conjuntamente durante la consulta médica.</p>
+      </div>
+
+      <!-- ============================================================
+           CRITERIO DE INCLUSIÓN — Edad ≥ 65 años
+           ============================================================ -->
+      <section class="eval-card age-card" aria-labelledby="age-section-title">
+        <div class="section-header">
+          <div class="section-meta">
+            <span class="section-badge badge-inclusion">Criterio de inclusión · 0 puntos</span>
+            <h2 id="age-section-title" class="section-title">Población objetivo</h2>
+          </div>
+          <p class="section-desc">Este ítem define si la herramienta es apropiada para este paciente. <strong>No suma puntos</strong> al puntaje de tamizaje.</p>
+        </div>
+
+        <div class="question-card" id="card-age">
+          <div class="question-number" aria-hidden="true">E</div>
+          <div class="question-body">
+            <p class="question-text">El paciente tiene <strong>65 años o más</strong>.</p>
+            <div class="radio-group" role="group" aria-labelledby="label-age">
+              <span id="label-age" class="hidden">El paciente tiene 65 años o más</span>
+              <label class="radio-pill" data-value="yes">
+                <input type="radio" name="age" value="yes" id="age-yes" aria-describedby="error-age" />
+                <span>Sí</span>
+              </label>
+              <label class="radio-pill" data-value="no">
+                <input type="radio" name="age" value="no" id="age-no" aria-describedby="error-age" />
+                <span>No</span>
+              </label>
+              <label class="radio-pill" data-value="na">
+                <input type="radio" name="age" value="na" id="age-na" aria-describedby="error-age" />
+                <span>No disponible</span>
+              </label>
+            </div>
+            <p class="field-error" id="error-age" role="alert" aria-live="polite"></p>
+            <div class="age-warning hidden" id="age-warning" role="alert">
+              <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <path fill-rule="evenodd" d="M8.485 2.495c.673-1.167 2.357-1.167 3.03 0l6.28 10.875c.673 1.167-.17 2.625-1.516 2.625H3.72c-1.347 0-2.189-1.458-1.515-2.625L8.485 2.495zM10 5a.75.75 0 01.75.75v3.5a.75.75 0 01-1.5 0v-3.5A.75.75 0 0110 5zm0 9a1 1 0 100-2 1 1 0 000 2z" clip-rule="evenodd" />
+              </svg>
+              Esta herramienta fue diseñada para adultos mayores de 65 años. Los resultados pueden no ser representativos para este paciente. La evaluación puede continuarse.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           SECCIÓN A — Cuestionario Stay Independent (STEADI)
+           ============================================================ -->
+      <section class="eval-card section-a" aria-labelledby="section-a-title" id="section-a">
+        <div class="section-header">
+          <div class="section-meta">
+            <span class="section-badge badge-steadi">Sección A · Tamizaje validado · Puntaje máximo: 14</span>
+            <h2 id="section-a-title" class="section-title">Cuestionario Stay Independent</h2>
+          </div>
+          <p class="section-desc">12 preguntas traducidas del instrumento original del <strong>CDC STEADI Program (2017)</strong>. Un puntaje de <strong>4 o más</strong>, o una respuesta <strong>Sí</strong> a la primera pregunta, indica tamizaje positivo.</p>
+          <div class="source-note" role="note">
+            <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+              <path d="M8 1.5a6.5 6.5 0 100 13 6.5 6.5 0 000-13zM0 8a8 8 0 1116 0A8 8 0 010 8z"/>
+              <path d="M8 6.5a.75.75 0 01.75.75v4a.75.75 0 01-1.5 0v-4A.75.75 0 018 6.5zM8 4.25a1 1 0 100 2 1 1 0 000-2z"/>
+            </svg>
+            Fuente: Centers for Disease Control and Prevention. <em>STEADI — Stay Independent</em>. cdc.gov/steadi (2017). Preguntas traducidas al español para este prototipo educativo. La traducción no ha sido validada psicométricamente de forma independiente.
+          </div>
+        </div>
+        <div class="questions-list" id="steadi-questions-container"></div>
+      </section>
+
+      <!-- ============================================================
+           SECCIÓN B — Factores Clínicos Adicionales
+           ============================================================ -->
+      <section class="eval-card section-b" aria-labelledby="section-b-title" id="section-b">
+        <div class="section-header">
+          <div class="section-meta">
+            <span class="section-badge badge-additional">Sección B · Factores adicionales · No incluidos en el puntaje STEADI</span>
+            <h2 id="section-b-title" class="section-title">Factores Clínicos Adicionales</h2>
+          </div>
+          <p class="section-desc">Estos factores <strong>no forman parte del puntaje Stay Independent ni del umbral STEADI</strong>. Se evalúan por separado y pueden modificar la categoría educativa del prototipo y personalizar las recomendaciones.</p>
+        </div>
+        <div class="questions-list" id="additional-factors-container"></div>
+      </section>
+
+      <!-- ============================================================
+           BOTONES DE ACCIÓN
+           ============================================================ -->
+      <div class="actions-bar" role="group" aria-label="Acciones del formulario">
+        <button class="btn btn-primary" id="btn-evaluate" type="button">
+          <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd" />
+          </svg>
+          Evaluar riesgo
+        </button>
+        <button class="btn btn-secondary" id="btn-clear" type="button">
+          <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+            <path fill-rule="evenodd" d="M8.75 1A2.75 2.75 0 006 3.75v.443c-.795.077-1.584.176-2.365.298a.75.75 0 10.23 1.482l.149-.022.841 10.518A2.75 2.75 0 007.596 19h4.807a2.75 2.75 0 002.742-2.53l.841-10.52.149.023a.75.75 0 00.23-1.482A41.03 41.03 0 0014 3.193V3.75A2.75 2.75 0 0011.25 1h-2.5zM10 4c.84 0 1.673.025 2.5.075V3.75c0-.69-.56-1.25-1.25-1.25h-2.5c-.69 0-1.25.56-1.25 1.25v.325C8.327 4.025 9.16 4 10 4zM8.58 7.72a.75.75 0 00-1.5.06l.3 7.5a.75.75 0 101.5-.06l-.3-7.5zm4.34.06a.75.75 0 10-1.5-.06l-.3 7.5a.75.75 0 101.5.06l.3-7.5z" clip-rule="evenodd" />
+          </svg>
+          Limpiar formulario
+        </button>
+        <button class="btn btn-print" id="btn-print" type="button" disabled aria-disabled="true">
+          <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+            <path fill-rule="evenodd" d="M5 2.75C5 1.784 5.784 1 6.75 1h6.5c.966 0 1.75.784 1.75 1.75v3.552c.377.046.752.097 1.126.153A2.679 2.679 0 0118.5 9.129v6.621a2.75 2.75 0 01-2.75 2.75H4.25a2.75 2.75 0 01-2.75-2.75V9.129a2.679 2.679 0 012.624-2.674c.374-.056.749-.107 1.126-.153V2.75zm3.75 14.25h2.5v-1.25H8.75v1.25zm3.75 0h1.25a1.25 1.25 0 001.25-1.25V9.129a1.179 1.179 0 00-1.153-1.175 41.552 41.552 0 00-8.2 0A1.179 1.179 0 004.25 9.129v6.621A1.25 1.25 0 005.5 17h1.25v-1.25a1.25 1.25 0 011.25-1.25h4a1.25 1.25 0 011.25 1.25V17zM6.75 2.5h6.5a.25.25 0 01.25.25v3.4a43.076 43.076 0 00-7 0v-3.4a.25.25 0 01.25-.25z" clip-rule="evenodd" />
+          </svg>
+          Imprimir resumen educativo
+        </button>
+      </div>
+
+      <!-- ============================================================
+           PANEL DE RESULTADOS — Cuatro tarjetas independientes
+           ============================================================ -->
+      <section class="results-panel hidden" id="results-panel"
+               aria-live="polite"
+               aria-labelledby="results-heading"
+               tabindex="-1">
+
+        <!-- Encabezado institucional para impresión -->
+        <div class="print-header" id="print-header" aria-hidden="true">
+          <div class="print-top">
+            <div class="print-logo-area">
+              <div class="print-logo-box">
+                <img src="logo_ciama.png" alt="Logo CIAMA" class="print-logo-img" />
+              </div>
+              <div class="print-institution">
+                <strong>CIAMA</strong>
+                <span>Centro Integral de Atención Médica Ambulatoria</span>
+                <span>Pavón 155 – San Pedro</span>
+              </div>
+            </div>
+            <div class="print-app-info">
+              <h1>EquilibrIA — Resumen Educativo del Perfil de Riesgo de Caídas</h1>
+              <p id="print-date"></p>
+            </div>
+          </div>
+          <p class="print-warning-note">
+            <strong>Documento educativo generado durante la consulta médica.</strong>
+            No constituye diagnóstico. No reemplaza la valoración clínica integral.
+            Inspirado en el programa STEADI del CDC (cdc.gov/steadi).
+          </p>
+        </div>
+
+        <!-- Encabezado del panel en pantalla -->
+        <div class="results-header">
+          <h2 id="results-heading" class="results-title">Perfil Educativo de Riesgo</h2>
+          <p class="results-subtitle">Categoría educativa del prototipo EquilibrIA — no equivalente a probabilidad validada de caída</p>
+        </div>
+
+        <!-- Contenedor de las 4 tarjetas de resultado -->
+        <div class="result-cards-container">
+
+          <!-- Tarjeta 1: Nivel de riesgo (ancho completo) -->
+          <div class="result-card result-card--risk" id="block-risk-level">
+            <div class="card-header">
+              <div class="card-icon card-icon--risk" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M12 2L3 7v5c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-9-5z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                  <path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <div class="card-title-group">
+                <span class="card-num" aria-hidden="true">①</span>
+                <h3 class="card-title">Nivel de Riesgo</h3>
+              </div>
+            </div>
+            <div class="card-body" id="content-risk-level"></div>
+          </div>
+
+          <!-- Fila: Tarjetas 2 y 3 lado a lado -->
+          <div class="result-cards-row">
+
+            <div class="result-card result-card--factors" id="block-factors">
+              <div class="card-header">
+                <div class="card-icon card-icon--factors" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 9v4m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+                <div class="card-title-group">
+                  <span class="card-num" aria-hidden="true">②</span>
+                  <h3 class="card-title">Factores que Aumentan el Riesgo</h3>
+                </div>
+              </div>
+              <div class="card-body" id="content-factors"></div>
+            </div>
+
+            <div class="result-card result-card--modifiable" id="block-modifiable">
+              <div class="card-header">
+                <div class="card-icon card-icon--modifiable" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+                <div class="card-title-group">
+                  <span class="card-num" aria-hidden="true">③</span>
+                  <h3 class="card-title">Factores Modificables</h3>
+                </div>
+              </div>
+              <div class="card-body" id="content-modifiable"></div>
+            </div>
+
+          </div><!-- /result-cards-row -->
+
+          <!-- Tarjeta 4: Recomendaciones (ancho completo) -->
+          <div class="result-card result-card--recs" id="block-recommendations">
+            <div class="card-header">
+              <div class="card-icon card-icon--recs" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <div class="card-title-group">
+                <span class="card-num" aria-hidden="true">④</span>
+                <h3 class="card-title">Recomendaciones</h3>
+              </div>
+            </div>
+            <div class="card-body" id="content-recommendations"></div>
+          </div>
+
+        </div><!-- /result-cards-container -->
+
+        <!-- Advertencia clínica solo para impresión -->
+        <div class="print-clinical-warning" aria-hidden="true">
+          <strong>Advertencia clínica:</strong> Esta herramienta tiene exclusivamente fines educativos y de apoyo durante la consulta médica. No establece diagnósticos, no reemplaza la valoración clínica integral ni debe utilizarse para tomar decisiones médicas de manera aislada. Inspirado en el programa STEADI del CDC (cdc.gov/steadi). No reproduce exactamente su algoritmo diagnóstico.
+        </div>
+
+      </section>
+
+    </div><!-- /container -->
+  </main>
+
+  <!-- ============================================================
+       PIE DE PÁGINA INSTITUCIONAL CIAMA
+       ============================================================ -->
+  <footer class="app-footer" role="contentinfo">
+    <div class="footer-container">
+      <div class="footer-inner">
+
+        <div class="footer-contact">
+          <div class="footer-contact-item">
+            <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path fill-rule="evenodd" d="M9.69 18.933l.003.001C9.89 19.02 10 19 10 19s.11.02.308-.066l.002-.001.006-.003.018-.008a5.741 5.741 0 00.281-.14c.186-.096.446-.24.757-.433.62-.384 1.445-.966 2.274-1.765C15.302 14.988 17 12.493 17 9A7 7 0 103 9c0 3.492 1.698 5.988 3.355 7.584a13.731 13.731 0 002.273 1.765 11.842 11.842 0 00.976.544l.062.029.018.008.006.003zM10 11.25a2.25 2.25 0 100-4.5 2.25 2.25 0 000 4.5z" clip-rule="evenodd"/>
+            </svg>
+            <span>Pavón 155 – San Pedro</span>
+          </div>
+          <div class="footer-contact-item">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+            </svg>
+            <span>WhatsApp: <strong>+54 9 3329 52-4932</strong></span>
+          </div>
+        </div>
+
+        <div class="footer-cta">
+          <p class="footer-cta-text">Solicite una evaluación médica integral en CIAMA.</p>
+          <a href="https://wa.me/5493329524932?text=Hola%2C%20me%20gustar%C3%ADa%20solicitar%20una%20evaluaci%C3%B3n%20m%C3%A9dica%20integral%20en%20CIAMA."
+             class="btn btn-whatsapp"
+             target="_blank"
+             rel="noopener noreferrer"
+             aria-label="Contactar a CIAMA por WhatsApp (abre en nueva pestaña)">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+            </svg>
+            Contactar a CIAMA
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============================================================
+       ADVERTENCIA CLÍNICA — SIEMPRE VISIBLE EN PANTALLA
+       ============================================================ -->
+  <div class="clinical-warning-bar" role="complementary" aria-label="Advertencia clínica permanente">
+    <div class="warning-inner">
+      <svg class="warning-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+        <path fill-rule="evenodd" d="M8.485 2.495c.673-1.167 2.357-1.167 3.03 0l6.28 10.875c.673 1.167-.17 2.625-1.516 2.625H3.72c-1.347 0-2.189-1.458-1.515-2.625L8.485 2.495zM10 5a.75.75 0 01.75.75v3.5a.75.75 0 01-1.5 0v-3.5A.75.75 0 0110 5zm0 9a1 1 0 100-2 1 1 0 000 2z" clip-rule="evenodd" />
+      </svg>
+      <p class="warning-text">
+        <strong>Advertencia clínica:</strong> Esta herramienta tiene exclusivamente fines educativos y de apoyo durante la consulta médica. No establece diagnósticos, no reemplaza la valoración clínica integral ni debe utilizarse para tomar decisiones médicas de manera aislada.
+      </p>
+    </div>
+  </div>
+
+  <noscript>
+    <p style="text-align:center;padding:2rem;color:#dc2626;font-family:sans-serif;">
+      Esta aplicación requiere JavaScript. Por favor habilitá JavaScript en tu navegador.
+    </p>
+  </noscript>
+
+  <script src="script.js"></script>
+</body>
+</html>
