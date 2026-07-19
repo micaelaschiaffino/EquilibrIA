@@ -947,6 +947,10 @@ function renderResults() {
   btnPrint.disabled = false;
   btnPrint.removeAttribute('aria-disabled');
 
+  const btnDownloadEnable = document.getElementById('btn-download-pdf');
+  btnDownloadEnable.disabled = false;
+  btnDownloadEnable.removeAttribute('aria-disabled');
+
   appState.resultsVisible = true;
 }
 
@@ -1004,6 +1008,11 @@ function handleClear() {
   btnPrint.disabled = true;
   btnPrint.setAttribute('aria-disabled', 'true');
 
+  // Deshabilitar botón de descarga PDF
+  const btnDownloadDisable = document.getElementById('btn-download-pdf');
+  btnDownloadDisable.disabled = true;
+  btnDownloadDisable.setAttribute('aria-disabled', 'true');
+
   appState.resultsVisible = false;
 
   // Scroll a la parte superior
@@ -1014,6 +1023,69 @@ function handleClear() {
 function handlePrint() {
   if (!appState.resultsVisible) return;
   window.print();
+}
+
+/** Genera y descarga el resumen educativo como PDF (sin diálogo de impresión) */
+function handleDownloadPdf() {
+  if (!appState.resultsVisible) return;
+
+  const btnDownload = document.getElementById('btn-download-pdf');
+  const originalLabel = btnDownload.innerHTML;
+  btnDownload.disabled = true;
+  btnDownload.innerHTML = 'Generando PDF…';
+
+  const element = document.getElementById('results-panel');
+
+  // Guardamos la posición de scroll actual y forzamos ir arriba del todo,
+  // porque html2canvas calcula mal la captura si la página está scrolleada
+  // (causa típica de PDFs que salen en blanco o con el contenido cortado).
+  const scrollPosPrevia = window.scrollY;
+  window.scrollTo(0, 0);
+
+  const today = new Date();
+  const fecha = today.toISOString().slice(0, 10);
+  const filename = `EquilibrIA_resumen_riesgo_caidas_${fecha}.pdf`;
+
+  const opt = {
+    margin: [8, 8, 8, 8],
+    filename: filename,
+    image: { type: 'jpeg', quality: 0.98 },
+    html2canvas: {
+      scale: 2,
+      useCORS: true,
+      backgroundColor: '#ffffff',
+      scrollX: 0,
+      scrollY: 0,
+      windowWidth: document.documentElement.scrollWidth,
+      // Replica el mismo comportamiento que las reglas @media print del CSS,
+      // pero solo sobre el clon que usa html2canvas (no toca la página real).
+      onclone: (clonedDoc) => {
+        const panel = clonedDoc.getElementById('results-panel');
+        if (!panel) return;
+        const printHeader = clonedDoc.getElementById('print-header');
+        const resultsHeader = panel.querySelector('.results-header');
+        const printWarning = panel.querySelector('.print-clinical-warning');
+        if (printHeader) printHeader.style.display = 'block';
+        if (resultsHeader) resultsHeader.style.display = 'none';
+        if (printWarning) printWarning.style.display = 'block';
+        panel.classList.remove('hidden');
+      }
+    },
+    jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
+    pagebreak: { mode: ['avoid-all', 'css', 'legacy'] }
+  };
+
+  html2pdf().set(opt).from(element).save().then(() => {
+    window.scrollTo(0, scrollPosPrevia);
+    btnDownload.disabled = false;
+    btnDownload.innerHTML = originalLabel;
+  }).catch((err) => {
+    console.error('Error al generar el PDF:', err);
+    window.scrollTo(0, scrollPosPrevia);
+    btnDownload.disabled = false;
+    btnDownload.innerHTML = originalLabel;
+    alert('Hubo un problema al generar el PDF. Probá de nuevo o usá la opción "Imprimir resumen educativo".');
+  });
 }
 
 
@@ -1030,6 +1102,7 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('btn-evaluate').addEventListener('click', handleEvaluate);
   document.getElementById('btn-clear').addEventListener('click', handleClear);
   document.getElementById('btn-print').addEventListener('click', handlePrint);
+  document.getElementById('btn-download-pdf').addEventListener('click', handleDownloadPdf);
 
   // Tecla Enter en cualquier input de radio también dispara evaluación
   document.addEventListener('keydown', (e) => {
